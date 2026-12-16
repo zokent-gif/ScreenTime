@@ -1,7 +1,10 @@
 name: Build APK
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -13,6 +16,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Signing key
+        run: |
+          mkdir -p ~/.android
+          echo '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' | base64 -d > ~/.android/debug.keystore
       - name: Create project
         run: |
           mkdir -p proj && cd proj
@@ -30,7 +37,7 @@ jobs:
                   applicationId = "com.example.screentime"
                   minSdk = 29
                   targetSdk = 34
-                  versionCode = 1
+                  versionCode = (project.findProperty("vCode") as String?)?.toIntOrNull() ?: 1
                   versionName = "1.0"
               }
               compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
@@ -44,6 +51,7 @@ jobs:
               implementation(platform("androidx.compose:compose-bom:2024.09.00"))
               implementation("androidx.compose.material3:material3")
               implementation("androidx.compose.ui:ui")
+              implementation("androidx.core:core-ktx:1.13.1")
               implementation("androidx.activity:activity-compose:1.9.2")
               implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.6")
               implementation("androidx.work:work-runtime-ktx:2.9.1")
@@ -59,6 +67,8 @@ jobs:
               <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
                   tools:ignore="QueryAllPackagesPermission" />
               <application
+                  android:icon="@mipmap/ic_launcher"
+                  android:roundIcon="@mipmap/ic_launcher_round"
                   android:label="Экранное время"
                   android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
                   <activity android:name=".MainActivity" android:exported="true">
@@ -81,23 +91,33 @@ jobs:
           import androidx.activity.ComponentActivity
           import androidx.activity.compose.setContent
           import androidx.activity.enableEdgeToEdge
+          import androidx.compose.foundation.Image
+          import androidx.compose.foundation.isSystemInDarkTheme
           import androidx.compose.foundation.layout.*
           import androidx.compose.foundation.lazy.LazyColumn
           import androidx.compose.foundation.lazy.items
-          import androidx.compose.foundation.isSystemInDarkTheme
+          import androidx.compose.foundation.shape.RoundedCornerShape
           import androidx.compose.material3.*
           import androidx.compose.runtime.*
           import androidx.compose.ui.Alignment
           import androidx.compose.ui.Modifier
+          import androidx.compose.ui.draw.clip
+          import androidx.compose.ui.graphics.ImageBitmap
+          import androidx.compose.ui.graphics.asImageBitmap
           import androidx.compose.ui.platform.LocalContext
           import androidx.compose.ui.text.font.FontWeight
+          import androidx.compose.ui.text.style.TextOverflow
           import androidx.compose.ui.unit.dp
           import androidx.compose.ui.unit.sp
+          import androidx.core.graphics.drawable.toBitmap
           import androidx.lifecycle.Lifecycle
           import androidx.lifecycle.compose.LifecycleEventEffect
           import kotlinx.coroutines.Dispatchers
+          import kotlinx.coroutines.delay
           import kotlinx.coroutines.withContext
           import java.time.LocalDate
+          import java.util.Locale
+          import kotlin.math.roundToInt
 
           class MainActivity : ComponentActivity() {
               override fun onCreate(savedInstanceState: Bundle?) {
@@ -112,11 +132,41 @@ jobs:
               }
           }
 
-          private val periods = listOf("День", "Неделя", "Месяц", "Всё время")
+          private val periods = listOf("День", "Неделя", "Месяц", "Всё")
 
           private fun fmt(sec: Long): String {
-              val h = sec / 3600; val m = (sec % 3600) / 60
-              return if (h > 0) "$h ч ${m.toString().padStart(2, '0')} мин" else "$m мин"
+              val h = sec / 3600
+              val m = (sec % 3600) / 60
+              val s = sec % 60
+              return when {
+                  h > 0 -> "$h ч $m мин $s с"
+                  m > 0 -> "$m мин $s с"
+                  else -> "$s с"
+              }
+          }
+
+          private fun pct(part: Long, total: Long): String {
+              val p = part * 100.0 / total
+              return when {
+                  p < 1 -> "<1%"
+                  p < 10 -> String.format(Locale.getDefault(), "%.1f%%", p)
+                  else -> "${p.roundToInt()}%"
+              }
+          }
+
+          @Composable
+          fun AppIcon(pkg: String) {
+              val ctx = LocalContext.current
+              val bmp by produceState<ImageBitmap?>(null, pkg) {
+                  value = withContext(Dispatchers.IO) {
+                      try {
+                          ctx.packageManager.getApplicationIcon(pkg).toBitmap(96, 96).asImageBitmap()
+                      } catch (e: Exception) { null }
+                  }
+              }
+              val b = bmp
+              val m = Modifier.size(40.dp).clip(RoundedCornerShape(10.dp))
+              if (b != null) Image(bitmap = b, contentDescription = null, modifier = m) else Spacer(m)
           }
 
           @OptIn(ExperimentalMaterial3Api::class)
@@ -130,24 +180,29 @@ jobs:
 
               LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { access = Usage.hasAccess(ctx); tick++ }
               LaunchedEffect(tick, access) {
-                  if (access) withContext(Dispatchers.IO) { Usage.sync(ctx); days = Usage.load(ctx) }
+                  if (access) {
+                      while (true) {
+                          withContext(Dispatchers.IO) { Usage.sync(ctx); days = Usage.load(ctx) }
+                          delay(15_000)
+                      }
+                  }
               }
 
               if (!access) { PermissionScreen(ctx); return }
 
               val from = when (tab) {
-                  0 -> LocalDate.now()
-                  1 -> LocalDate.now().minusDays(6)
-                  2 -> LocalDate.now().minusDays(29)
-                  else -> LocalDate.MIN
-              }.toString().let { if (tab == 3) "0000-00-00" else it }
+                  0 -> LocalDate.now().toString()
+                  1 -> LocalDate.now().minusDays(6).toString()
+                  2 -> LocalDate.now().minusDays(29).toString()
+                  else -> "0000-00-00"
+              }
 
               val selected = days.filterKeys { it >= from }
               val sums = HashMap<String, Long>()
               selected.values.forEach { m -> m.forEach { (p, s) -> sums[p] = (sums[p] ?: 0L) + s } }
               val rows = sums.entries.sortedByDescending { it.value }
               val total = sums.values.sum()
-              val dayCount = if (tab == 0) 1 else if (tab == 3) maxOf(selected.size, 1) else if (tab == 1) 7 else 30
+              val dayCount = when (tab) { 0 -> 1; 1 -> 7; 2 -> 30; else -> maxOf(selected.size, 1) }
 
               Column(Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 16.dp)) {
                   Spacer(Modifier.height(16.dp))
@@ -155,27 +210,39 @@ jobs:
                       listOf("Сегодня", "Последние 7 дней", "Последние 30 дней", "За всё время")[tab],
                       color = MaterialTheme.colorScheme.onSurfaceVariant
                   )
-                  Text(fmt(total), fontSize = 44.sp, fontWeight = FontWeight.ExtraBold)
+                  Text(fmt(total), fontSize = 34.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
                   if (tab != 0 && total > 0) Text(
                       "В среднем ${fmt(total / dayCount)} в день",
                       color = MaterialTheme.colorScheme.onSurfaceVariant
                   )
                   Spacer(Modifier.height(12.dp))
                   PrimaryTabRow(selectedTabIndex = tab) {
-                      periods.forEachIndexed { i, t -> Tab(selected = tab == i, onClick = { tab = i }, text = { Text(t, maxLines = 1) }) }
+                      periods.forEachIndexed { i, t ->
+                          Tab(selected = tab == i, onClick = { tab = i }, text = { Text(t, maxLines = 1, fontSize = 14.sp) })
+                      }
                   }
                   if (rows.isEmpty()) {
                       Box(Modifier.fillMaxSize(), Alignment.Center) { Text("Пока нет данных за этот период") }
                   } else LazyColumn(contentPadding = PaddingValues(vertical = 12.dp)) {
                       items(rows, key = { it.key }) { r ->
                           val name = remember(r.key) { Usage.label(ctx, r.key) }
-                          Column(Modifier.padding(vertical = 8.dp)) {
-                              Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
-                                  Text(name, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f), maxLines = 1)
-                                  Text("${fmt(r.value)}  ${r.value * 100 / total}%")
+                          Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                              AppIcon(r.key)
+                              Spacer(Modifier.width(12.dp))
+                              Column(Modifier.weight(1f)) {
+                                  Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                                      Text(name, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                      Spacer(Modifier.width(8.dp))
+                                      Text("${fmt(r.value)}  ${pct(r.value, total)}", fontSize = 14.sp, maxLines = 1)
+                                  }
+                                  Spacer(Modifier.height(6.dp))
+                                  LinearProgressIndicator(
+                                      progress = { r.value.toFloat() / rows[0].value },
+                                      modifier = Modifier.fillMaxWidth(),
+                                      gapSize = 0.dp,
+                                      drawStopIndicator = {}
+                                  )
                               }
-                              Spacer(Modifier.height(6.dp))
-                              LinearProgressIndicator(progress = { r.value.toFloat() / rows[0].value }, modifier = Modifier.fillMaxWidth())
                           }
                       }
                   }
@@ -296,6 +363,47 @@ jobs:
               override fun doWork(): Result { Usage.sync(applicationContext); return Result.success() }
           }
           EOF_FILE
+          mkdir -p "$(dirname 'app/src/main/res/drawable/ic_clock_fg.xml')"
+          cat > 'app/src/main/res/drawable/ic_clock_fg.xml' <<'EOF_FILE'
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp" android:height="108dp"
+              android:viewportWidth="108" android:viewportHeight="108">
+              <path android:fillColor="#FFFFFF"
+                  android:pathData="M54,54m-27,0a27,27 0 1,0 54,0a27,27 0 1,0 -54,0"/>
+              <path android:strokeColor="#6D3FE0" android:strokeWidth="2.6" android:strokeLineCap="round"
+                  android:pathData="M54,30.5L54,34M54,73.5L54,77.5M30.5,54L34,54M74,54L77.5,54"/>
+              <path android:strokeColor="#3B1FA3" android:strokeWidth="4.2" android:strokeLineCap="round"
+                  android:pathData="M54,54L54,39"/>
+              <path android:strokeColor="#3B1FA3" android:strokeWidth="4.2" android:strokeLineCap="round"
+                  android:pathData="M54,54L65,60.5"/>
+              <path android:fillColor="#3B1FA3"
+                  android:pathData="M54,54m-3.4,0a3.4,3.4 0 1,0 6.8,0a3.4,3.4 0 1,0 -6.8,0"/>
+          </vector>
+          EOF_FILE
+          mkdir -p "$(dirname 'app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml')"
+          cat > 'app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml' <<'EOF_FILE'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/ic_bg"/>
+              <foreground android:drawable="@drawable/ic_clock_fg"/>
+          </adaptive-icon>
+          EOF_FILE
+          mkdir -p "$(dirname 'app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml')"
+          cat > 'app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml' <<'EOF_FILE'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/ic_bg"/>
+              <foreground android:drawable="@drawable/ic_clock_fg"/>
+          </adaptive-icon>
+          EOF_FILE
+          mkdir -p "$(dirname 'app/src/main/res/values/colors.xml')"
+          cat > 'app/src/main/res/values/colors.xml' <<'EOF_FILE'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_bg">#6D3FE0</color>
+          </resources>
+          EOF_FILE
           mkdir -p "$(dirname 'build.gradle.kts')"
           cat > 'build.gradle.kts' <<'EOF_FILE'
           plugins {
@@ -318,8 +426,11 @@ jobs:
           EOF_FILE
       - name: Build
         run: |
-          cd proj && gradle assembleDebug --no-daemon
-      - uses: actions/upload-artifact@v4
+          cd proj && gradle assembleDebug -PvCode=${{ github.run_number }} --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../ScreenTime.apk
+      - name: Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: ScreenTime-apk
-          path: proj/app/build/outputs/apk/debug/app-debug.apk
+          tag_name: v${{ github.run_number }}
+          name: Экранное время v${{ github.run_number }}
+          files: ScreenTime.apk
