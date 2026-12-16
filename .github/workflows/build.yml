@@ -331,17 +331,22 @@ jobs:
                       val e = UsageEvents.Event()
                       val resumed = HashMap<String, Long>()
                       val acc = HashMap<String, Long>()
+                      val seen = HashSet<String>()
                       while (ev.hasNextEvent()) {
                           ev.getNextEvent(e)
+                          val p = e.packageName
                           when (e.eventType) {
-                              UsageEvents.Event.ACTIVITY_RESUMED -> resumed[e.packageName] = e.timeStamp
-                              UsageEvents.Event.ACTIVITY_PAUSED -> resumed.remove(e.packageName)?.let {
-                                  acc[e.packageName] = (acc[e.packageName] ?: 0L) + (e.timeStamp - it)
+                              UsageEvents.Event.ACTIVITY_RESUMED -> { resumed[p] = e.timeStamp; seen.add(p) }
+                              UsageEvents.Event.ACTIVITY_PAUSED -> {
+                                  // если приложение уже работало на начало дня, считаем с 00:00
+                                  val st = resumed.remove(p) ?: if (p !in seen) start else null
+                                  if (st != null) acc[p] = (acc[p] ?: 0L) + (e.timeStamp - st)
+                                  seen.add(p)
                               }
                           }
                       }
                       resumed.forEach { (p, s) -> acc[p] = (acc[p] ?: 0L) + (end - s) }
-                      val res = acc.filter { (p, ms) -> ms >= 1000 && pm.getLaunchIntentForPackage(p) != null && p != c.packageName }
+                      val res = acc.filter { (p, ms) -> ms >= 1000 && pm.getLaunchIntentForPackage(p) != null }
                           .mapValues { it.value / 1000 }
                       if (res.isNotEmpty()) days[date.toString()] = res
                   }
